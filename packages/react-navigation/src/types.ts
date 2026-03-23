@@ -73,6 +73,20 @@ export type NativeBottomTabNavigationOptions = {
   tabBarItemHidden?: boolean;
 
   /**
+   * Group this tab into a named sidebar section (iPad sidebar only).
+   * Tabs with the same sectionTitle are grouped under a TabSection header.
+   * iOS 18+ only — ignored on earlier versions and Android.
+   */
+  tabBarSectionTitle?: string;
+
+  /**
+   * When true, this tab only appears in the sidebar, not the compact tab bar.
+   * Maps to SwiftUI .defaultAdaptableTabBarPlacement(.sidebar).
+   * iOS 18+ only — ignored on earlier versions and Android.
+   */
+  tabBarSidebarOnly?: boolean;
+
+  /**
    * Badge to show on the tab icon.
    */
   tabBarBadge?: string;

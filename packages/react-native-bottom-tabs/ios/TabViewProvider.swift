@@ -13,6 +13,12 @@ public final class TabInfo: NSObject {
   public let testID: String?
   public let role: TabBarRole?
   public let preventsDefault: Bool
+  /// Group this tab into a named sidebar section. Tabs with the same sectionTitle
+  /// are grouped under a TabSection header. nil = ungrouped (top-level tab).
+  public let sectionTitle: String?
+  /// When true, this tab only appears in the sidebar, not the compact tab bar.
+  /// Maps to SwiftUI .defaultAdaptableTabBarPlacement(.sidebar).
+  public let sidebarOnly: Bool
 
   public init(
     key: String,
@@ -23,7 +29,9 @@ public final class TabInfo: NSObject {
     hidden: Bool,
     testID: String?,
     role: String?,
-    preventsDefault: Bool = false
+    preventsDefault: Bool = false,
+    sectionTitle: String? = nil,
+    sidebarOnly: Bool = false
   ) {
     self.key = key
     self.title = title
@@ -34,6 +42,8 @@ public final class TabInfo: NSObject {
     self.testID = testID
     self.role = TabBarRole(rawValue: role ?? "")
     self.preventsDefault = preventsDefault
+    self.sectionTitle = sectionTitle
+    self.sidebarOnly = sidebarOnly
     super.init()
   }
 }

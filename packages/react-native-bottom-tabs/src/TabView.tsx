@@ -154,6 +154,18 @@ interface Props<Route extends BaseRoute> {
   getRole?: (props: { route: Route }) => TabRole | undefined;
 
   /**
+   * Get sectionTitle for the tab. Tabs with the same sectionTitle are grouped
+   * under a TabSection header in the iPad sidebar. iOS 18+ only.
+   */
+  getSectionTitle?: (props: { route: Route }) => string | undefined;
+
+  /**
+   * Get sidebarOnly for the tab. When true, the tab only appears in the sidebar,
+   * not the compact tab bar. iOS 18+ only.
+   */
+  getSidebarOnly?: (props: { route: Route }) => boolean | undefined;
+
+  /**
    * Custom tab bar to render. Set to `null` to hide the tab bar completely.
    */
   tabBar?: () => React.ReactNode;
@@ -240,6 +252,8 @@ const TabView = <Route extends BaseRoute>({
   getActiveTintColor = ({ route }: { route: Route }) => route.activeTintColor,
   getTestID = ({ route }: { route: Route }) => route.testID,
   getRole = ({ route }: { route: Route }) => route.role,
+  getSectionTitle = ({ route }: { route: Route }) => route.sectionTitle,
+  getSidebarOnly = ({ route }: { route: Route }) => route.sidebarOnly,
   getSceneStyle = ({ route }: { route: Route }) => route.style,
   getPreventsDefault = ({ route }: { route: Route }) => route.preventsDefault,
   hapticFeedbackEnabled = false,
@@ -321,6 +335,8 @@ const TabView = <Route extends BaseRoute>({
           testID: getTestID?.({ route }),
           role: getRole?.({ route }),
           preventsDefault: getPreventsDefault?.({ route }),
+          sectionTitle: getSectionTitle?.({ route }),
+          sidebarOnly: getSidebarOnly?.({ route }),
         };
       }),
     [
@@ -335,6 +351,8 @@ const TabView = <Route extends BaseRoute>({
       getTestID,
       getRole,
       getPreventsDefault,
+      getSectionTitle,
+      getSidebarOnly,
     ]
   );
 

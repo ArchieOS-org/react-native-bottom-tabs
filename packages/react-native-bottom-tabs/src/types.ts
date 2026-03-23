@@ -25,6 +25,19 @@ export type BaseRoute = {
   freezeOnBlur?: boolean;
   style?: StyleProp<ViewStyle>;
   preventsDefault?: boolean;
+  /**
+   * Group this tab into a named sidebar section (iPad sidebar only).
+   * Tabs with the same sectionTitle are grouped under a TabSection header.
+   * Tabs without sectionTitle remain ungrouped at the top level.
+   * iOS 18+ only — ignored on earlier versions and Android.
+   */
+  sectionTitle?: string;
+  /**
+   * When true, this tab only appears in the sidebar, not the compact tab bar.
+   * Maps to SwiftUI .defaultAdaptableTabBarPlacement(.sidebar).
+   * iOS 18+ only — ignored on earlier versions and Android.
+   */
+  sidebarOnly?: boolean;
 };
 
 export type NavigationState<Route extends BaseRoute> = {

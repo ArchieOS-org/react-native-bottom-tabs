@@ -197,6 +197,8 @@ NSArray* convertItemsToArray(const std::vector<RNCTabViewItemsStruct>& items) {
                                          testID:RCTNSStringFromStringNilIfEmpty(item.testID)
                                          role:RCTNSStringFromStringNilIfEmpty(item.role)
                               preventsDefault:item.preventsDefault
+                              sectionTitle:RCTNSStringFromStringNilIfEmpty(item.sectionTitle)
+                              sidebarOnly:item.sidebarOnly
     ];
 
     [result addObject:tabInfo];

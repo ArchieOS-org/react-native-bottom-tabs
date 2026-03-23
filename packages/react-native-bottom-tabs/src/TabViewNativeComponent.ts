@@ -34,6 +34,8 @@ export type TabViewItems = ReadonlyArray<{
   testID?: string;
   role?: string;
   preventsDefault?: boolean;
+  sectionTitle?: string;
+  sidebarOnly?: boolean;
 }>;
 
 export interface TabViewProps extends ViewProps {

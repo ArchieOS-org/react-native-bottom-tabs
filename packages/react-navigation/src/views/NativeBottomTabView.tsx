@@ -53,6 +53,12 @@ export default function NativeBottomTabView({
         const options = descriptors[route.key]?.options;
         return options?.tabBarItemHidden === true;
       }}
+      getSectionTitle={({ route }) =>
+        descriptors[route.key]?.options.tabBarSectionTitle
+      }
+      getSidebarOnly={({ route }) =>
+        descriptors[route.key]?.options.tabBarSidebarOnly
+      }
       getTestID={({ route }) =>
         descriptors[route.key]?.options.tabBarButtonTestID
       }
